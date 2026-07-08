@@ -27,11 +27,14 @@ python3 screenshot.py -c photo.png --left 0 --top 0 --width 800 --height 600
 | `--width/--height` | 裁剪尺寸 |
 | `--ocr` | OCR 识别文字（需安装 tesseract） |
 
-## OCR 安装
+### Python 依赖
+
+> ⚠️ **注意**：不要用 `pip3 install`，必须用 `python3 -m pip install` 确保装到正确的 Python 环境。
 
 ```bash
-# Python 依赖
-pip3 install pytesseract Pillow
+# 安装 pytesseract 和 Pillow
+python3 -m pip install pytesseract Pillow
+```
 
 # macOS
 brew install tesseract
