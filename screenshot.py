@@ -19,11 +19,14 @@ except ImportError:
 
 
 def take_screenshot(output: str = None, fullscreen: bool = False) -> str:
-    """截图"""
+    """截图，默认保存到 ~/Pictures/Screenshots/"""
 
     if not output:
         timestamp = __import__("datetime").datetime.now().strftime("%Y%m%d_%H%M%S")
-        output = f"screenshot_{timestamp}.png"
+        # 默认保存到 ~/Pictures/Screenshots/
+        save_dir = os.path.expanduser("~/Pictures/Screenshots")
+        os.makedirs(save_dir, exist_ok=True)
+        output = os.path.join(save_dir, f"screenshot_{timestamp}.png")
 
     # macOS
     if sys.platform == "darwin":
